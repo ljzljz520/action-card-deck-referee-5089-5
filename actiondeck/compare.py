@@ -165,6 +165,11 @@ def execute(
     scenario = spec or get_scenario(scenario_key)
     use_steps = list(steps) if steps is not None else list(scenario.steps)
     state = build_state(scenario)
+    if scenario.legacy:
+        # 旧版牌堆走正常入口时先迁移到稳定牌种 + 实例双标识。
+        from .legacy import migrate_legacy_state
+
+        migrate_legacy_state(state, "region-first")
     rng = _make_rng(seed if seed is not None else scenario.seed, rng_values)
     ledger = Ledger()
     error: Optional[str] = None

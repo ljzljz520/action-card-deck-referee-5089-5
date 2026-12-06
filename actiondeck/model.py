@@ -32,6 +32,16 @@ def face_name(face: int, catalog: Optional[dict[int, str]] = None) -> str:
     return DEFAULT_FACE_NAMES.get(int(face), f"行动牌·{int(face):02d}")
 
 
+def species_of(face: int) -> str:
+    """稳定牌种标识：只取决于“这张牌是什么”，与第几次印刷无关。"""
+    return f"sp-{int(face):02d}"
+
+
+def instance_of(face: int, print_index: int) -> str:
+    """稳定实例标识：同一牌种的每次印刷（重复印刷牌）互不相同。"""
+    return f"in-{int(face):02d}-{int(print_index)}"
+
+
 class Zone(str, Enum):
     DRAW = "draw"        # 牌库（抽牌堆）：列表末尾为牌顶
     DISCARD = "discard"  # 弃牌堆：列表末尾为最近弃置的牌（牌顶）
@@ -74,11 +84,27 @@ class Card:
     iid: str                 # 实例唯一编号，如 F07#0 / F07#1
     face: int                # 牌面编号（印刷序号），同名牌相同
     name: str                # 牌面名称
-    print_index: int         # 同一牌面第几张重复印刷（从 0 起）
+    print_index: Optional[int] = None  # 同一牌面第几张重复印刷（从 0 起）；证据不足时为 None
 
     @property
     def badge(self) -> str:
+        # 实例序号未定时沿用旧标识（旧 iid 本身即含原字段的牌面序号），
+        # 既可显示又保留可追到原字段的对应关系。
+        if self.print_index is None:
+            return self.iid
         return f"F{self.face:02d}#{self.print_index}"
+
+    @property
+    def species(self) -> str:
+        """稳定牌种（与印刷批次无关）。"""
+        return species_of(self.face)
+
+    @property
+    def instance(self) -> Optional[str]:
+        """稳定实例标识；实例序号未定时明确返回 None。"""
+        if self.print_index is None:
+            return None
+        return instance_of(self.face, self.print_index)
 
 
 def instantiate_faces(
@@ -123,6 +149,8 @@ class GameState:
     original_faces: list[int] = field(default_factory=list)
     original_iids: list[str] = field(default_factory=list)
     scenario_key: str = "custom"
+    migratable: bool = False
+    migration: dict = field(default_factory=dict)
 
     def hand(self, player: str) -> list[str]:
         return self.hands.setdefault(player, [])
@@ -207,6 +235,8 @@ class GameState:
                     "name": card.name if card else None,
                     "print_index": card.print_index if card else None,
                     "badge": card.badge if card else iid,
+                    "species": card.species if card else None,
+                    "instance": card.instance if card else None,
                     "zone": key.split(":", 1)[0],
                     "player": player,
                     "key": key,

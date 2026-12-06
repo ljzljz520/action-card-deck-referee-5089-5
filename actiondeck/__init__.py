@@ -22,8 +22,15 @@ from .savecodec import (
     load_any_save,
 )
 from .scenarios import SCENARIOS, ScenarioSpec, get_scenario, build_state
+from .legacy import (
+    InstanceDecision,
+    MigrationResult,
+    compare_strategies,
+    legacy_face_sequence,
+    migrate_legacy_state,
+)
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "Card", "GameState", "Zone", "ZONE_LABELS", "face_name", "instantiate_faces",
@@ -36,4 +43,6 @@ __all__ = [
     "state_from_face_sequence", "export_full_save", "import_full_save",
     "load_any_save",
     "SCENARIOS", "ScenarioSpec", "get_scenario", "build_state",
+    "InstanceDecision", "MigrationResult", "compare_strategies",
+    "legacy_face_sequence", "migrate_legacy_state",
 ]

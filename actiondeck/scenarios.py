@@ -24,6 +24,7 @@ class ScenarioSpec:
     compare_seed_b: int = 202
     compare_draw_a: int = 3
     compare_draw_b: int = 4
+    legacy: bool = False
 
     def meta(self) -> dict[str, Any]:
         return {
@@ -33,6 +34,7 @@ class ScenarioSpec:
             "seed": self.seed,
             "faces": list(self.faces),
             "steps": list(self.steps),
+            "legacy": self.legacy,
             "compare_defaults": {
                 "seed_a": self.seed,
                 "seed_b": self.compare_seed_b,
@@ -171,6 +173,37 @@ SCENARIOS: dict[str, ScenarioSpec] = {
         compare_seed_b=2,
         compare_draw_a=2,
         compare_draw_b=3,
+    ),
+    "legacy_seq": ScenarioSpec(
+        key="legacy_seq",
+        title="旧版小牌堆·按旧序号迁移重印牌",
+        brief=(
+            "旧版只按牌面序号布局：本该是弃牌堆唯一一张掩护序列 F07a（旧序号 7）、"
+            "桌面一张掩护 F07b（旧序号 7）；再加牌库四张（F03、F04、F02、F01）、"
+            "P1 手牌 F05、P2 手牌 F06、移出游戏 F09，合计 9 个实例。"
+            "旧版弃牌堆与桌面各一张同号 7，仅凭序号无法判定哪张是重印牌的重印副本。"
+            "迁移时用『先按手牌区域识别实例』（弃牌堆那唯一副本能按区域识别），"
+            "抽牌历史证据不足，桌面那张显式未定，绝不交换两位私人持有者；"
+            "『借历史抽牌事件恢复归属』在无历史时同样无法定案。"
+            "在虚拟桌面显示旧序号迁移结果、未定标记，以及到原字段的对应关系。"
+        ),
+        seed=7,
+        faces=(1, 2, 3, 4, 5, 6, 7, 7, 9),
+        layout={
+            "draw": ("F01#0", "F02#0", "F03#0", "F04#0"),
+            "discard": ("F07#0",),
+            "table": ("F07#1",),
+            "exile": ("F09#0",),
+            "hand:P1": ("F05#0",),
+            "hand:P2": ("F06#0",),
+        },
+        steps=(
+            {"op": "draw", "player": "P1", "n": 5, "reason": "旧版牌库抽到耗尽后弃牌洗回"},
+        ),
+        legacy=True,
+        compare_seed_b=8,
+        compare_draw_a=5,
+        compare_draw_b=6,
     ),
 }
 

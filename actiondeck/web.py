@@ -25,6 +25,7 @@ from urllib.parse import urlparse
 
 from .compare import compare_runs
 from .engine import DeckExhaustedError, IllegalMoveError, PhasedEngine
+from .legacy import compare_strategies, legacy_face_sequence, migrate_legacy_state
 from .ledger import Ledger
 from .model import GameState
 from .rng import SeededRng
@@ -55,6 +56,8 @@ class Session:
         self.rng = rng
         self.seed = seed
         self.notices = notices or []
+        # 旧版序号迁移证据（区域策略 vs 历史策略对照）；可直接序列化给前端。
+        self.legacy_evidence: Optional[dict[str, Any]] = None
 
 
 def create_scenario_session(scenario_key: str, seed: Optional[int] = None) -> Session:
@@ -64,6 +67,15 @@ def create_scenario_session(scenario_key: str, seed: Optional[int] = None) -> Se
     ledger = Ledger()
     rng = SeededRng(effective_seed)
     engine = PhasedEngine(state, rng, ledger)
+    evidence = None
+    notices: list[str] = []
+    if spec.legacy:
+        # 旧版牌堆：通过正常入口读取时先迁移到双标识，并附两种实例归属策略对照。
+        migrated = migrate_legacy_state(state, "region-first")
+        evidence = compare_strategies(state)
+        notices = list(migrated.correlated()["notices"]) + [
+            "旧版小牌堆已按『先按手牌区域识别实例』迁移；抽牌历史不足处显式未定。"
+        ]
     engine.record_setup()
     sess = Session(
         sid=uuid.uuid4().hex[:12],
@@ -72,14 +84,17 @@ def create_scenario_session(scenario_key: str, seed: Optional[int] = None) -> Se
         ledger=ledger,
         rng=rng,
         seed=effective_seed,
+        notices=notices,
     )
+    sess.legacy_evidence = evidence
     with SESSIONS_LOCK:
         SESSIONS[sess.sid] = sess
     return sess
 
 
-def create_loaded_session(data: Any) -> Session:
-    result = load_any_save(data)
+def create_loaded_session(data: Any, *, legacy: bool = False,
+                          history: Optional[dict[str, Any]] = None) -> Session:
+    result = load_any_save(data, migrate_legacy=legacy, legacy_history=history)
     seed = result.seed if isinstance(result.seed, int) else 1
     ledger = result.ledger or Ledger()
     if result.ledger is None:
@@ -98,6 +113,19 @@ def create_loaded_session(data: Any) -> Session:
         seed=seed,
         notices=result.notices,
     )
+    if result.migration is not None:
+        sess.legacy_evidence = {
+            "compare": result.migration["compare"],
+            "migration": result.migration["result"],
+            "history_used": result.history_used,
+        }
+    if result.state.migratable:
+        # 重载的旧版存档：从 state.migration 复原对照证据，保证仍能核对。
+        if sess.legacy_evidence is None:
+            sess.legacy_evidence = {"compare": compare_strategies(result.state)}
+        sess.notices = list(sess.notices) + [
+            "已恢复旧版迁移记录：行动牌堆新增的洗回处理仍指向原来的输入字段。"
+        ]
     with SESSIONS_LOCK:
         SESSIONS[sess.sid] = sess
     return sess
@@ -110,6 +138,8 @@ def card_view(card) -> dict[str, Any]:
         "name": card.name,
         "print_index": card.print_index,
         "badge": card.badge,
+        "species": card.species,
+        "instance": card.instance,
     }
 
 
@@ -152,6 +182,9 @@ def serialize_report(
         "container_map": state.container_map(),
         "ledger": [e.to_dict() for e in sess.ledger.entries],
         "notices": notices,
+        "migratable": state.migratable,
+        "migration": state.migration,
+        "legacy_evidence": sess.legacy_evidence,
     }
 
 
@@ -177,7 +210,7 @@ def meta_payload() -> dict[str, Any]:
 
     return {
         "app": "行动牌堆 · 弃牌触发洗牌小牌堆实验台",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "default_scenario": DEFAULT_SCENARIO,
         "faces": [{"face": f, "name": DEFAULT_FACE_NAMES.get(f, f"行动牌·{f:02d}")} for f in faces],
         "scenarios": [spec.meta() for spec in SCENARIOS.values()],
@@ -264,6 +297,10 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
             if path == "/api/meta":
                 self._json(meta_payload())
                 return
+            if path.startswith("/api/legacy/faces/"):
+                key = path.strip("/").split("/", 3)[3]
+                self._get_legacy_faces(key)
+                return
             if path.startswith("/api/sessions/"):
                 parts = path.strip("/").split("/")
                 # /api/sessions/<sid> 或 /api/sessions/<sid>/save
@@ -276,6 +313,20 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
             self._error(404, f"未知路由：{path}")
         except Exception as exc:  # noqa: BLE001
             self._error(500, f"服务器内部错误：{exc}")
+
+    def _get_legacy_faces(self, scenario_key: str) -> None:
+        """旧版闸口：读取按旧牌面序号布置的小牌堆（迁移前的只读视图）。"""
+        try:
+            spec = get_scenario(scenario_key)
+        except KeyError as exc:
+            self._error(404, str(exc))
+            return
+        # 用旧的序号布局构造状态（未迁移），再交出只读字段视图。
+        state = build_state(spec)
+        view = legacy_face_sequence(state)
+        view["scenario"] = spec.key
+        view["title"] = spec.title
+        self._json(view)
 
     def _get_session(self, sid: str) -> None:
         sess = SESSIONS.get(sid)
@@ -319,6 +370,9 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
             if path == "/api/compare":
                 self._post_compare()
                 return
+            if path == "/api/legacy/compare":
+                self._post_legacy_compare()
+                return
             if path.startswith("/api/sessions/"):
                 parts = path.strip("/").split("/")
                 if len(parts) == 4 and parts[3] == "action":
@@ -343,7 +397,13 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
     def _post_load(self) -> None:
         body = self._read_json()
         data = body.get("save", body.get("data", body))
-        sess = create_loaded_session(data)
+        legacy = bool(body.get("legacy", False))
+        history = body.get("history")
+        sess = create_loaded_session(
+            data,
+            legacy=legacy,
+            history=history if isinstance(history, dict) else None,
+        )
         self._json(serialize_report(sess), 201)
 
     def _get_session_or_404(self, sid: str) -> Optional[Session]:
@@ -408,6 +468,22 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
             self._error(409, f"脚本在执行中停止：{exc}", report=report)
             return
         self._json(serialize_report(sess))
+
+    def _post_legacy_compare(self) -> None:
+        """并排比较“先按手牌区域识别实例”与“借历史抽牌事件恢复归属”。"""
+        body = self._read_json()
+        key = body.get("scenario", DEFAULT_SCENARIO)
+        try:
+            spec = get_scenario(key)
+        except KeyError as exc:
+            self._error(404, str(exc))
+            return
+        state = build_state(spec)
+        history = body.get("history")
+        data = compare_strategies(state, history=history if isinstance(history, dict) else None)
+        data["scenario"] = spec.key
+        data["title"] = spec.title
+        self._json(data)
 
     def _post_compare(self) -> None:
         body = self._read_json()

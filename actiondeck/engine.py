@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from .ledger import Ledger
-from .model import GameState, Zone, key_of, key_label
+from .model import GameState, Zone, key_of, key_label, species_of
 from .rng import BoundedRandomSource, fisher_yates
 
 
@@ -236,7 +236,51 @@ class PhasedEngine:
                 detail={"settled_at_phase": "before-reshuffle", "instance_verified": True},
             )
         self.state.phase = "洗牌"
+        self._record_conversion_association(order)
         return None
+
+    def _record_conversion_association(self, order: list[str]) -> None:
+        """洗回完成后补一条“双标识 ↔ 原输入字段”的关联记录。
+
+        仅当局面来自旧序号迁移（state.migratable）时写入：把本次被洗回的
+        每个实例的稳定牌种/实例（未定则明确标注）与原旧字段 field_path 对齐，
+        使“行动牌堆新增的洗回处理”在保存/重载后仍指向原来的输入。
+        """
+        if not self.state.migratable:
+            return
+        mappings = self.state.migration.get("mappings") or []
+        by_iid = {m["old_iid"]: m for m in mappings}
+        assoc = []
+        for iid in order:
+            card = self.state.cards.get(iid)
+            if card is None:
+                continue
+            m = by_iid.get(iid, {})
+            assoc.append({
+                "iid": iid,
+                "species": species_of(card.face),
+                "instance": card.instance,
+                "instance_status": "decided" if card.instance else "undetermined",
+                "source_field": m.get("field_path"),
+                "source_zone": m.get("old_zone"),
+                "source_player": m.get("old_player"),
+            })
+        self.ledger.add(
+            phase="洗牌",
+            kind="conversion-association",
+            reason="洗回处理与旧序号迁移双标识关联（可追到原字段）",
+            reveal=f"第{self.state.round_no}轮·洗回关联：{len(assoc)} 张洗回牌的稳定牌种/实例 ↔ 原旧字段",
+            player=None,
+            from_key=key_of(Zone.DISCARD),
+            to_key=key_of(Zone.DRAW),
+            detail={
+                "migration_strategy": self.state.migration.get("strategy"),
+                "associations": assoc,
+                "undetermined_instances": [
+                    a["iid"] for a in assoc if a["instance"] is None
+                ],
+            },
+        )
 
     # ---------- 脚本（用于一键演练 / 回归） ----------
 

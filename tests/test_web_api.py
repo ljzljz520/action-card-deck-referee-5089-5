@@ -69,9 +69,12 @@ class WebApiTest(unittest.TestCase):
         self.assertEqual(status, 200)
         keys = {s["key"] for s in meta["scenarios"]}
         self.assertEqual(keys, {
-            "small_reshuffle", "window_flow", "single_discard", "mid_draw", "strategy_lab",
+            "small_reshuffle", "window_flow", "single_discard", "mid_draw",
+            "strategy_lab", "legacy_seq",
         })
         self.assertTrue(any(f["face"] == 7 for f in meta["faces"]))
+        legacy = next(s for s in meta["scenarios"] if s["key"] == "legacy_seq")
+        self.assertTrue(legacy["legacy"])
 
     def test_window_discard_then_draw_via_api(self):
         status, _h, report = self.request("POST", "/api/sessions",
