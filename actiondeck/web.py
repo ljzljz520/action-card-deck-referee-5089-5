@@ -9,8 +9,11 @@
   POST /api/sessions/<sid>/action   窗口原子操作（弃置/移出/抽牌/新回合）
   POST /api/sessions/<sid>/script    顺序执行脚本（一键演练）
   POST /api/compare           只改一处输入，并排核对两份流转清单
-  POST /api/load              读取牌面序号存档 / 完整核验存档
-  GET  /api/sessions/<sid>/save     下载完整核验存档
+  POST /api/load              读取牌面序号存档 / 完整核验存档 / v0 旧版工程
+  GET  /api/legacy-samples    内置 v0 旧档样例清单
+  GET  /api/legacy-samples/<name>  读取单个旧档样例原始 JSON
+  POST /api/verify            逐原子步骤复核各区域合计恒等（含途中耗尽）
+  GET  /api/sessions/<sid>/save     下载完整核验存档（含迁移溯源）
 """
 from __future__ import annotations
 
@@ -21,7 +24,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 from .compare import compare_runs
 from .engine import DeckExhaustedError, IllegalMoveError, PhasedEngine
@@ -30,8 +33,10 @@ from .model import GameState
 from .rng import SeededRng
 from .savecodec import SaveFormatError, export_full_save, load_any_save
 from .scenarios import DEFAULT_SCENARIO, SCENARIOS, build_state, get_scenario
+from .verification import verify_scenario
 
 WEBSTATIC = Path(__file__).resolve().parent.parent / "webstatic"
+FIXTURE_DIR = Path(__file__).resolve().parent.parent / "fixtures" / "legacy"
 
 SESSIONS: dict[str, "Session"] = {}
 SESSIONS_LOCK = threading.Lock()
@@ -47,6 +52,7 @@ class Session:
         rng: SeededRng,
         seed: Optional[int],
         notices: Optional[list[str]] = None,
+        migration: Optional[dict[str, Any]] = None,
     ):
         self.sid = sid
         self.scenario_key = scenario_key
@@ -55,6 +61,7 @@ class Session:
         self.rng = rng
         self.seed = seed
         self.notices = notices or []
+        self.migration = migration
 
 
 def create_scenario_session(scenario_key: str, seed: Optional[int] = None) -> Session:
@@ -97,6 +104,7 @@ def create_loaded_session(data: Any) -> Session:
         rng=rng,
         seed=seed,
         notices=result.notices,
+        migration=result.migration or getattr(result.state, "migration", None),
     )
     with SESSIONS_LOCK:
         SESSIONS[sess.sid] = sess
@@ -152,7 +160,56 @@ def serialize_report(
         "container_map": state.container_map(),
         "ledger": [e.to_dict() for e in sess.ledger.entries],
         "notices": notices,
+        "migration": sess.migration,
     }
+
+
+def ledger_delta(sess: Session, before_seq: int) -> dict[str, Any]:
+    """返回一次操作新增的台账条目与逐牌流转，供前端展示“清单前后差别”。"""
+    added = [e.to_dict() for e in sess.ledger.entries if e.seq > before_seq]
+    card_flows = [
+        {
+            "seq": e["seq"],
+            "kind": e["kind"],
+            "phase": e["phase"],
+            "player": e["player"],
+            "iid": e["iid"],
+            "badge": e["badge"],
+            "name": e["name"],
+            "from_key": e["from_key"],
+            "to_key": e["to_key"],
+            "reason": e["reason"],
+            "detail": e.get("detail") or {},
+        }
+        for e in added
+        if e.get("iid")
+    ]
+    return {
+        "before_seq": before_seq,
+        "after_seq": sess.ledger.last_seq,
+        "added_count": len(added),
+        "added": added,
+        "card_flows": card_flows,
+    }
+
+
+def list_legacy_samples() -> list[dict[str, Any]]:
+    if not FIXTURE_DIR.is_dir():
+        return []
+    samples = []
+    for path in sorted(FIXTURE_DIR.glob("*.json")):
+        title = path.stem
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                title = str(
+                    data.get("project_title") or data.get("title")
+                    or data.get("name") or path.stem
+                )
+        except (json.JSONDecodeError, OSError):
+            pass
+        samples.append({"name": path.name, "title": title})
+    return samples
 
 
 def serialize_run(result) -> dict[str, Any]:
@@ -264,6 +321,12 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
             if path == "/api/meta":
                 self._json(meta_payload())
                 return
+            if path == "/api/legacy-samples":
+                self._json({"samples": list_legacy_samples()})
+                return
+            if path.startswith("/api/legacy-samples/"):
+                self._get_legacy_sample(path.rsplit("/", 1)[-1])
+                return
             if path.startswith("/api/sessions/"):
                 parts = path.strip("/").split("/")
                 # /api/sessions/<sid> 或 /api/sessions/<sid>/save
@@ -284,6 +347,24 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
             return
         self._json(serialize_report(sess))
 
+    def _get_legacy_sample(self, name: str) -> None:
+        if "/" in name or "\\" in name or name in (".", "..") or not name.endswith(".json"):
+            self._error(400, "非法旧档文件名")
+            return
+        path = (FIXTURE_DIR / name).resolve()
+        try:
+            path.relative_to(FIXTURE_DIR.resolve())
+        except ValueError:
+            self._error(403, "禁止访问旧档目录之外的文件")
+            return
+        if not path.is_file():
+            self._error(404, f"旧档样例不存在：{name}")
+            return
+        self._send_bytes(
+            path.read_bytes(), 200, "application/json; charset=utf-8",
+            extra_headers={"X-Legacy-Sample": name},
+        )
+
     def _download_save(self, sid: str) -> None:
         sess = SESSIONS.get(sid)
         if sess is None:
@@ -294,14 +375,22 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
             scenario=sess.scenario_key,
             seed=sess.seed,
             ledger=sess.ledger,
+            migration=sess.migration,
         )
         body = json.dumps(save, ensure_ascii=False, indent=2).encode("utf-8")
-        filename = f"actiondeck-save-{sess.scenario_key}-{sid}.json"
+        # scenario_key 可能来自旧档标题（含中文）；HTTP 头只能用 latin-1，
+        # 故给纯 ASCII 回退名，并用 RFC 5987 filename* 保留中文原名。
+        ascii_filename = f"actiondeck-save-{sess.sid}.json"
+        utf8_filename = f"actiondeck-save-{sess.scenario_key}-{sess.sid}.json"
+        content_disposition = (
+            f'attachment; filename="{ascii_filename}"; '
+            f"filename*=UTF-8''{quote(utf8_filename, safe='')}"
+        )
         self._send_bytes(
             body,
             200,
             "application/json; charset=utf-8",
-            extra_headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            extra_headers={"Content-Disposition": content_disposition},
         )
 
     # ---------- POST ----------
@@ -318,6 +407,9 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
                 return
             if path == "/api/compare":
                 self._post_compare()
+                return
+            if path == "/api/verify":
+                self._post_verify()
                 return
             if path.startswith("/api/sessions/"):
                 parts = path.strip("/").split("/")
@@ -360,6 +452,7 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
         body = self._read_json()
         engine = PhasedEngine(sess.state, sess.rng, sess.ledger)
         action = body.get("action")
+        before_seq = sess.ledger.last_seq
         try:
             if action == "discard":
                 engine.discard_card(
@@ -386,9 +479,13 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
                 self._error(400, f"未知 action：{action!r}")
                 return
         except (DeckExhaustedError, IllegalMoveError, KeyError, ValueError) as exc:
-            self._error(409, str(exc), report=serialize_report(sess))
+            report = serialize_report(sess)
+            report["ledger_delta"] = ledger_delta(sess, before_seq)
+            self._error(409, str(exc), report=report)
             return
-        self._json(serialize_report(sess))
+        report = serialize_report(sess)
+        report["ledger_delta"] = ledger_delta(sess, before_seq)
+        self._json(report)
 
     def _post_script(self, sid: str) -> None:
         sess = self._get_session_or_404(sid)
@@ -400,14 +497,37 @@ class ActionDeckHandler(BaseHTTPRequestHandler):
             self._error(400, "steps 必须是数组")
             return
         engine = PhasedEngine(sess.state, sess.rng, sess.ledger)
+        before_seq = sess.ledger.last_seq
         try:
             engine.run_steps(steps)
         except (DeckExhaustedError, IllegalMoveError, KeyError, ValueError) as exc:
             report = serialize_report(sess)
             report["failed_step"] = getattr(engine, "_last_index", None)
+            report["ledger_delta"] = ledger_delta(sess, before_seq)
             self._error(409, f"脚本在执行中停止：{exc}", report=report)
             return
-        self._json(serialize_report(sess))
+        report = serialize_report(sess)
+        report["ledger_delta"] = ledger_delta(sess, before_seq)
+        self._json(report)
+
+    def _post_verify(self) -> None:
+        body = self._read_json()
+        key = body.get("scenario", DEFAULT_SCENARIO)
+        try:
+            get_scenario(key)
+        except KeyError:
+            self._error(400, f"未知场景：{key!r}")
+            return
+        rng_values = body.get("rng_values", [0])
+        if rng_values is not None:
+            if not isinstance(rng_values, list) or not all(isinstance(v, int) and not isinstance(v, bool) for v in rng_values):
+                self._error(400, "rng_values 必须是整数数组（或 null 使用场景种子）")
+                return
+        steps = body.get("steps")
+        if steps is not None and not isinstance(steps, list):
+            self._error(400, "steps 必须是数组")
+            return
+        self._json(verify_scenario(key, rng_values=rng_values, steps=steps))
 
     def _post_compare(self) -> None:
         body = self._read_json()

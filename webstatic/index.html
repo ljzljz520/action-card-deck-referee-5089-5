@@ -35,6 +35,12 @@
     <input id="file-input" type="file" accept=".json,application/json" hidden>
     <button id="save-btn" class="btn">保存核验存档</button>
     <button id="compare-btn" class="btn accent">并排核对</button>
+    <span class="toolbar-sep"></span>
+    <label class="field legacy-field" title="经正常读取入口 /api/load 打开 fixtures/legacy 下的旧版 v0 小牌堆">
+      旧版小牌堆
+      <select id="legacy-sample-select"></select>
+    </label>
+    <button id="legacy-load-btn" class="btn legacy-btn">打开旧档迁移</button>
   </section>
 
   <div id="notice-bar" class="notice-bar" aria-live="polite"></div>
@@ -55,8 +61,12 @@
       <section class="audit card" aria-label="逐牌容器对照">
         <header class="card-head">
           <h2>逐牌容器对照 <span class="muted">（重洗时每张牌到底在哪一个容器）</span></h2>
-          <button id="audit-toggle" class="btn tiny">折叠</button>
+          <span class="head-actions">
+            <button id="verify-btn" class="btn tiny accent" title="按当前工具栏场景逐原子步骤回放，核对每个检查点各区域合计恒等于实例总数（含抽牌途中耗尽）">恒等复核</button>
+            <button id="audit-toggle" class="btn tiny">折叠</button>
+          </span>
         </header>
+        <div id="verify-body" class="verify-body" hidden></div>
         <div id="audit-body" class="audit-body"></div>
       </section>
     </section>
@@ -88,10 +98,19 @@
           <h2>牌的流转清单 <span class="muted">（含玩家与公开时点）</span></h2>
           <label class="chk"><input type="checkbox" id="hide-setup"> 隐藏初始布置</label>
         </header>
+        <div id="ledger-delta" class="ledger-delta" hidden aria-live="polite"></div>
         <div id="ledger-body" class="ledger-body" aria-live="polite"></div>
       </section>
     </aside>
   </main>
+
+  <section id="migration-section" class="migration-card card" hidden aria-label="旧版行动牌堆版本识别与归属迁移">
+    <header class="card-head">
+      <h2>旧版行动牌堆迁移报告 <span id="migration-badge" class="mig-badge"></span></h2>
+      <button id="migration-close" class="btn tiny">收起报告</button>
+    </header>
+    <div id="migration-body" class="migration-body"></div>
+  </section>
 
   <section id="compare-section" class="compare card" hidden aria-label="并排核对">
     <header class="card-head">

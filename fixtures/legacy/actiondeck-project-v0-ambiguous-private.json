@@ -1,0 +1,50 @@
+{
+  "app": "action-deck-table",
+  "format": "actiondeck-project/v0",
+  "version": "0.8.1",
+  "project_title": "旧版小牌堆·证据不足的私人重复牌（迁移未定样例）",
+  "exported_at": "2026-11-20T18:05:00+08:00",
+  "rng_seed": 9,
+  "context": "更早版本（0.8.x）导出的工程：历史只记录到旧牌面序号与玩家，没有发牌流水位置、没有抽牌位置/牌堆快照。两张序号 2（防御）分别在 P1、P2 私人手牌中，占区能确定持有人，但无法把印刷先后的 F02#0/F02#1 对到具体玩家。迁移必须显式未定，不能交换私人持有者。",
+  "face_catalog": [
+    {"no": 1, "name": "打击"},
+    {"no": 2, "name": "防御"},
+    {"no": 9, "name": "爆破"}
+  ],
+  "print_order": [2, 2, 1, 9],
+  "snapshot": {
+    "round": 2,
+    "draw_pile": [],
+    "discard_pile": [1],
+    "table": [],
+    "exile": [9],
+    "hands": {
+      "P1": [2],
+      "P2": [2]
+    }
+  },
+  "history": [
+    {
+      "seq": 1,
+      "type": "setup",
+      "round": 1,
+      "note": "旧版 0.8.x 只保存了容器快照，未保存 placements 发牌流水。"
+    },
+    {
+      "seq": 2,
+      "type": "draw",
+      "round": 2,
+      "player": "P1",
+      "no": 2,
+      "note": "只记录 P1 摸过一张序号 2；没有来源牌堆次序与位置。"
+    },
+    {
+      "seq": 3,
+      "type": "draw",
+      "round": 2,
+      "player": "P2",
+      "no": 2,
+      "note": "只记录 P2 摸过一张序号 2；无法区分两张重复印刷牌。"
+    }
+  ]
+}

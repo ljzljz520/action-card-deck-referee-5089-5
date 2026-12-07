@@ -59,6 +59,13 @@ class Ledger:
         self._round = int(round_no)
         self._order_in_round = 0
 
+    @property
+    def last_seq(self) -> int:
+        return self._seq
+
+    def entries_after(self, seq: int) -> list[FlowEntry]:
+        return [e for e in self.entries if e.seq > seq]
+
     def add(
         self,
         *,

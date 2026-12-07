@@ -123,6 +123,7 @@ class GameState:
     original_faces: list[int] = field(default_factory=list)
     original_iids: list[str] = field(default_factory=list)
     scenario_key: str = "custom"
+    migration: Optional[dict] = None  # v0 旧档迁移报告（含原字段对应与归属对照）
 
     def hand(self, player: str) -> list[str]:
         return self.hands.setdefault(player, [])

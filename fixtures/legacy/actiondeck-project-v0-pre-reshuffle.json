@@ -1,0 +1,105 @@
+{
+  "app": "action-deck-table",
+  "format": "actiondeck-project/v0",
+  "version": "0.9.3",
+  "project_title": "弃牌触发洗牌的小牌堆·旧版工程（洗牌前一手快照）",
+  "exported_at": "2026-12-07T09:12:00+08:00",
+  "rng_seed": 7,
+  "context": "旧版行动牌堆工程在第三次抽牌把牌库抽空后导出的快照：下一次抽牌将发现牌库为空，并把弃牌堆中已结算的两张牌（旧序号 1 与 7）洗回。旧版只有牌面序号，两张序号 7 是重复印刷牌，另有一对重复序号 2 分属 P1/P2 私人手牌。",
+  "conventions": {
+    "serial_field": "no",
+    "pile_order": "draw_pile 与 discard_pile 数组均为牌顶在前（首项=牌顶/最近）",
+    "hand_order": "hands 数组按旧版虚拟桌面手牌从左到右的持有顺序",
+    "placement_alignment": "history[setup].placements 按印刷发牌顺序逐条对应 print_order"
+  },
+  "face_catalog": [
+    {"no": 1, "name": "打击"},
+    {"no": 2, "name": "防御"},
+    {"no": 3, "name": "侦查"},
+    {"no": 4, "name": "治疗"},
+    {"no": 5, "name": "突袭"},
+    {"no": 6, "name": "休整"},
+    {"no": 7, "name": "掩护"},
+    {"no": 8, "name": "疾行"},
+    {"no": 9, "name": "爆破"},
+    {"no": 10, "name": "支援"},
+    {"no": 11, "name": "伏击"},
+    {"no": 12, "name": "断后"}
+  ],
+  "print_order": [3, 7, 7, 1, 5, 6, 2, 2, 9, 8],
+  "snapshot": {
+    "round": 1,
+    "phase": "洗牌前一手：牌库已空，弃牌堆有 2 张已结算牌",
+    "draw_pile": [],
+    "discard_pile": [1, 7],
+    "table": [7],
+    "exile": [9],
+    "hands": {
+      "P1": [5, 6, 3, 2],
+      "P2": [8, 2]
+    }
+  },
+  "history": [
+    {
+      "seq": 1,
+      "type": "setup",
+      "round": 1,
+      "note": "旧版开局发牌流水：placements 顺序与 print_order 逐条对齐，position 为该容器旧数组（牌顶在前）中的下标。",
+      "layout_top_first": {
+        "draw_pile": [3, 2, 2],
+        "discard_pile": [1, 7],
+        "table": [7],
+        "exile": [9],
+        "hands": {"P1": [5, 6], "P2": [8]}
+      },
+      "placements": [
+        {"no": 3, "to": "draw", "position": 0},
+        {"no": 7, "to": "table", "position": 0},
+        {"no": 7, "to": "discard", "position": 1},
+        {"no": 1, "to": "discard", "position": 0},
+        {"no": 5, "to": "hand:P1", "position": 0, "player": "P1"},
+        {"no": 6, "to": "hand:P1", "position": 1, "player": "P1"},
+        {"no": 2, "to": "draw", "position": 1},
+        {"no": 2, "to": "draw", "position": 2},
+        {"no": 9, "to": "exile", "position": 0},
+        {"no": 8, "to": "hand:P2", "position": 0, "player": "P2"}
+      ]
+    },
+    {
+      "seq": 2,
+      "type": "draw",
+      "round": 1,
+      "player": "P1",
+      "no": 3,
+      "source": "draw",
+      "drawn_index": 0,
+      "pile_before": [3, 2, 2],
+      "pile_after": [2, 2],
+      "note": "连抽第 1 张：消耗牌库牌顶唯一的序号 3（侦查）。"
+    },
+    {
+      "seq": 3,
+      "type": "draw",
+      "round": 1,
+      "player": "P2",
+      "no": 2,
+      "source": "draw",
+      "drawn_index": 0,
+      "pile_before": [2, 2],
+      "pile_after": [2],
+      "note": "P2 摸走当时牌库牌顶的一张序号 2（防御）；两张同序号在旧档里没有实例号。"
+    },
+    {
+      "seq": 4,
+      "type": "draw",
+      "round": 1,
+      "player": "P1",
+      "no": 2,
+      "source": "draw",
+      "drawn_index": 0,
+      "pile_before": [2],
+      "pile_after": [],
+      "note": "P1 摸走最后一张序号 2；牌库自此抽空。下一次抽牌即触发弃牌堆 [1,7] 的洗回。"
+    }
+  ]
+}

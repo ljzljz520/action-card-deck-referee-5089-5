@@ -22,6 +22,25 @@ from .savecodec import (
     load_any_save,
 )
 from .scenarios import SCENARIOS, ScenarioSpec, get_scenario, build_state
+from .versioning import (
+    CURRENT_FORMAT,
+    LEGACY_PROJECT_V0,
+    FormatInfo,
+    detect_format,
+    convert as convert_format,
+)
+from .migration import (
+    MigrationResult,
+    MigrationError,
+    migrate_legacy,
+    normalize_legacy,
+    attribute_by_zone,
+    attribute_by_history,
+    attribute_by_evidence,
+    compare_attributions,
+    reconcile_sources,
+    build_field_map,
+)
 
 __version__ = "1.0.0"
 
@@ -36,4 +55,8 @@ __all__ = [
     "state_from_face_sequence", "export_full_save", "import_full_save",
     "load_any_save",
     "SCENARIOS", "ScenarioSpec", "get_scenario", "build_state",
+    "CURRENT_FORMAT", "LEGACY_PROJECT_V0", "FormatInfo", "detect_format", "convert_format",
+    "MigrationResult", "MigrationError", "migrate_legacy", "normalize_legacy",
+    "attribute_by_zone", "attribute_by_history", "attribute_by_evidence",
+    "compare_attributions", "reconcile_sources", "build_field_map",
 ]

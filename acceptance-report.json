@@ -1,0 +1,678 @@
+{
+  "all_ok": true,
+  "total_checks": 30,
+  "passed": 30,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "前端含旧档入口/迁移区/恒等复核按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "前端脚本含迁移渲染与增量渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /api/load 主旧档返回 201",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "迁移格式识别为 actiondeck-project/v0",
+      "ok": true,
+      "detail": "actiondeck-project/v0"
+    },
+    {
+      "name": "迁移后各区域合计 10 = 物理实例 10 且不变量成立",
+      "ok": true,
+      "detail": "sum=10 issues=[]"
+    },
+    {
+      "name": "迁移台账可读且含 13 条（10 布置 + 3 历史摸牌）",
+      "ok": true,
+      "detail": "entries=13"
+    },
+    {
+      "name": "双口径对照记录 4 槽占区误配、2 个私人交换风险、0 未定",
+      "ok": true,
+      "detail": "mis=4 risks=2"
+    },
+    {
+      "name": "融合归属采纳历史回放：P1 持 F02#1、P2 持 F02#0（不交换持有者）",
+      "ok": true,
+      "detail": "P1=['F05#0', 'F06#0', 'F03#0', 'F02#1'] P2=['F08#0', 'F02#0']"
+    },
+    {
+      "name": "弃牌堆 2 张均有弃牌/开局来源说明",
+      "ok": true,
+      "detail": "[{\"iid\": \"F01#0\", \"name\": \"打击\", \"current\": \"弃牌堆\", \"player\": null, \"source_kind\": \"开局占区\", \"draw_source\": null, \"discard_source\": \"开局即在弃牌堆（setup 占区）\"}, {\"iid\": \"F07#1\", \"name\": \"掩护\", \"current\": \"弃牌堆\", \"player\": null, \"source_kind\": \"开局占区\", \"draw_source\": null, \"discard_source\": \"开局即在弃牌堆（setup 占区）\"}]"
+    },
+    {
+      "name": "手牌中 3 张由历史摸牌事件逐张恢复来源（#2/#3/#4）",
+      "ok": true,
+      "detail": "[[\"F03#0\", \"P1 于历史事件 #2 从 draw 摸得（位置 0）\"], [\"F02#1\", \"P1 于历史事件 #4 从 draw 摸得（位置 0）\"], [\"F02#0\", \"P2 于历史事件 #3 从 draw 摸得（位置 0）\"]]"
+    },
+    {
+      "name": "打开 mid_draw（抽牌途中耗尽牌库）201",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "mid_draw 第 1 次单抽后合计恒为 8",
+      "ok": true,
+      "detail": "sum=8 drawn=['F03#0'] reshuffle=0"
+    },
+    {
+      "name": "mid_draw 第 2 次单抽后合计恒为 8",
+      "ok": true,
+      "detail": "sum=8 drawn=['F01#0'] reshuffle=1"
+    },
+    {
+      "name": "mid_draw 第 3 次单抽后合计恒为 8",
+      "ok": true,
+      "detail": "sum=8 drawn=['F07#1'] reshuffle=0"
+    },
+    {
+      "name": "三次单抽中恰有一次在抽牌原子步触发弃牌洗回",
+      "ok": true,
+      "detail": "reshuffle_summary_added=1"
+    },
+    {
+      "name": "连抽 5 张在牌库+弃牌耗尽时返回 409 且局面仍恒等",
+      "ok": true,
+      "detail": "status=409 error=牌库与弃牌堆均为空，无牌可抽；移出游戏区是独立区域，不会洗回"
+    },
+    {
+      "name": "/api/verify mid_draw 全部检查点合计恒定（脚本化洗牌轨迹）",
+      "ok": true,
+      "detail": "checkpoints=4"
+    },
+    {
+      "name": "/api/verify 自定义连抽 5 张捕获途中耗尽且每步合计仍恒定",
+      "ok": true,
+      "detail": "DeckExhaustedError: 牌库与弃牌堆均为空，无牌可抽；移出游戏区是独立区域，不会洗回"
+    },
+    {
+      "name": "旧档会话直接抽牌成功（牌库空 -> 弃牌洗回）",
+      "ok": true,
+      "detail": "status=200 delta=13->17 added=4"
+    },
+    {
+      "name": "旧档桌面直接弃置 F05#0 成功且合计仍 10",
+      "ok": true,
+      "detail": "status=200 discard=['F05#0']"
+    },
+    {
+      "name": "旧档桌面直接移出 F06#0 成功且合计仍 10",
+      "ok": true,
+      "detail": "exile=['F09#0', 'F06#0']"
+    },
+    {
+      "name": "GET 保存核验存档 200 且为 v1、内嵌 migration",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "下载头含 ASCII 回退文件名与 RFC5987 中文文件名",
+      "ok": true,
+      "detail": "attachment; filename=\"actiondeck-save-410134161e23.json\"; filename*=UTF-8''actiondeck-save-legacy-v0%3A%E5%BC%83%E7%89%8C%E8%A7%A6%E5%8F%91%E6%B4%97%E7%89%8C%E7"
+    },
+    {
+      "name": "保存后重新载入 201",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "重载入后迁移仍指向原始 v0 输入且 print_order/原字段对应保留",
+      "ok": true,
+      "detail": "prov=10 field_map=11"
+    },
+    {
+      "name": "重载入后流转清单条数与存档一致并可重新取得",
+      "ok": true,
+      "detail": "reloaded=19 saved=19"
+    },
+    {
+      "name": "重载入后的新会话仍可继续操作且恒等成立（新增处理指向原输入）",
+      "ok": true,
+      "detail": "status=200 sum=10"
+    },
+    {
+      "name": "证据不足旧档加载 201",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "2 个私人重印槽显式未定且各带 F02#0/F02#1 候选",
+      "ok": true,
+      "detail": "[{\"iid\": \"F02#0\", \"face\": 2, \"name\": \"防御\", \"print_index\": 0, \"key\": \"hand:P1\", \"player\": \"P1\", \"position\": 0, \"legacy_serial\": 2, \"legacy_field\": \"snapshot.hands.P1[0]\", \"resolution\": \"undetermined\", \"fusion\": \"历史证据不足；保留旧档占区/持有人，实例号未定（临时扫描标识仅用于继续操作）\", \"candidates\": [\"F02#0\", \"F02#1\"], \"evidence\": [\"历史事件缺少可位置追踪的发牌/移动载荷，无法把重复序号对到具体印刷实例\", \"相关历史事件序号：[2, 3]（仅记录旧序号，不能区分重复印刷）\"]}, {\"iid\": \"F02#1\", \"face\":"
+    },
+    {
+      "name": "未定样例中 P1/P2 各持一张 face2、合计 4、不变量成立、零交换风险",
+      "ok": true,
+      "detail": "P1=['F02#0'] P2=['F02#1']"
+    }
+  ],
+  "evidence": {
+    "main_load": {
+      "sid": "410134161e23",
+      "source_format": "actiondeck-project/v0",
+      "target_format": "actiondeck-save/v1",
+      "title": "弃牌触发洗牌的小牌堆·旧版工程（洗牌前一手快照）",
+      "counts": {
+        "draw": 0,
+        "discard": 2,
+        "table": 1,
+        "exile": 1,
+        "hand:P1": 4,
+        "hand:P2": 2
+      },
+      "sum_zones": 10,
+      "total_instances": 10,
+      "ledger_entries": 13,
+      "unresolved": 0,
+      "strategy_summary": {
+        "slots": 10,
+        "duplicate_faces": [
+          7,
+          2
+        ],
+        "zone_misassignments_vs_history": 4,
+        "undetermined_slots": 0,
+        "holder_integrity": true,
+        "holder_integrity_note": "融合迁移逐槽保留旧档容器与私人持有人；未定实例只挂候选，不交换持有者。",
+        "tracked_events": 4,
+        "unplayable_events": []
+      },
+      "swap_risks": [
+        {
+          "face": 2,
+          "key": "hand:P1",
+          "player": "P1",
+          "serial": 2,
+          "zone_iid": "F02#0",
+          "history_iid": "F02#1",
+          "detail": "朴素占区口径把 P1 持有槽位标为 F02#0，而抽牌历史回放指向 F02#1；若直接采用 zone 口径会在两名私人持有者之间交换稳定实例标识。"
+        },
+        {
+          "face": 2,
+          "key": "hand:P2",
+          "player": "P2",
+          "serial": 2,
+          "zone_iid": "F02#1",
+          "history_iid": "F02#0",
+          "detail": "朴素占区口径把 P2 持有槽位标为 F02#1，而抽牌历史回放指向 F02#0；若直接采用 zone 口径会在两名私人持有者之间交换稳定实例标识。"
+        }
+      ]
+    },
+    "source_audit": [
+      {
+        "iid": "F01#0",
+        "name": "打击",
+        "current": "弃牌堆",
+        "player": null,
+        "source_kind": "开局占区",
+        "draw_source": null,
+        "discard_source": "开局即在弃牌堆（setup 占区）"
+      },
+      {
+        "iid": "F07#1",
+        "name": "掩护",
+        "current": "弃牌堆",
+        "player": null,
+        "source_kind": "开局占区",
+        "draw_source": null,
+        "discard_source": "开局即在弃牌堆（setup 占区）"
+      },
+      {
+        "iid": "F07#0",
+        "name": "掩护",
+        "current": "桌面",
+        "player": null,
+        "source_kind": "桌面占区",
+        "draw_source": null,
+        "discard_source": null
+      },
+      {
+        "iid": "F09#0",
+        "name": "爆破",
+        "current": "移出游戏区",
+        "player": null,
+        "source_kind": "独立区域占区",
+        "draw_source": null,
+        "discard_source": null
+      },
+      {
+        "iid": "F05#0",
+        "name": "突袭",
+        "current": "手牌·P1",
+        "player": "P1",
+        "source_kind": "开局持有",
+        "draw_source": null,
+        "discard_source": null
+      },
+      {
+        "iid": "F06#0",
+        "name": "休整",
+        "current": "手牌·P1",
+        "player": "P1",
+        "source_kind": "开局持有",
+        "draw_source": null,
+        "discard_source": null
+      },
+      {
+        "iid": "F03#0",
+        "name": "侦查",
+        "current": "手牌·P1",
+        "player": "P1",
+        "source_kind": "历史摸牌来源",
+        "draw_source": "P1 于历史事件 #2 从 draw 摸得（位置 0）",
+        "discard_source": null
+      },
+      {
+        "iid": "F02#1",
+        "name": "防御",
+        "current": "手牌·P1",
+        "player": "P1",
+        "source_kind": "历史摸牌来源",
+        "draw_source": "P1 于历史事件 #4 从 draw 摸得（位置 0）",
+        "discard_source": null
+      },
+      {
+        "iid": "F08#0",
+        "name": "疾行",
+        "current": "手牌·P2",
+        "player": "P2",
+        "source_kind": "开局持有",
+        "draw_source": null,
+        "discard_source": null
+      },
+      {
+        "iid": "F02#0",
+        "name": "防御",
+        "current": "手牌·P2",
+        "player": "P2",
+        "source_kind": "历史摸牌来源",
+        "draw_source": "P2 于历史事件 #3 从 draw 摸得（位置 0）",
+        "discard_source": null
+      }
+    ],
+    "mid_draw_three_single_draws": [
+      {
+        "call": 1,
+        "status": 200,
+        "sum": 8,
+        "drawn": [
+          "F03#0"
+        ],
+        "reshuffle_added": 0
+      },
+      {
+        "call": 2,
+        "status": 200,
+        "sum": 8,
+        "drawn": [
+          "F01#0"
+        ],
+        "reshuffle_added": 1
+      },
+      {
+        "call": 3,
+        "status": 200,
+        "sum": 8,
+        "drawn": [
+          "F07#1"
+        ],
+        "reshuffle_added": 0
+      }
+    ],
+    "verify_mid_draw_checkpoints": [
+      {
+        "index": 0,
+        "stage": "初始布置",
+        "detail": "抽牌途中耗尽牌库：初始布局完成",
+        "drew_iid": null,
+        "counts": {
+          "draw": 1,
+          "discard": 2,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 2,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": []
+      },
+      {
+        "index": 1,
+        "stage": "抽牌",
+        "detail": "抽牌 1/3：F03#0 → hand:P1",
+        "drew_iid": "F03#0",
+        "counts": {
+          "draw": 0,
+          "discard": 2,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 3,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": []
+      },
+      {
+        "index": 2,
+        "stage": "抽牌",
+        "detail": "抽牌 2/3：F07#1 → hand:P1；本步触发弃牌洗回",
+        "drew_iid": "F07#1",
+        "counts": {
+          "draw": 1,
+          "discard": 0,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 4,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": [
+          10
+        ]
+      },
+      {
+        "index": 3,
+        "stage": "抽牌",
+        "detail": "抽牌 3/3：F01#0 → hand:P1",
+        "drew_iid": "F01#0",
+        "counts": {
+          "draw": 0,
+          "discard": 0,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 5,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": []
+      }
+    ],
+    "verify_exhaustion_checkpoints": [
+      {
+        "index": 0,
+        "stage": "初始布置",
+        "detail": "抽牌途中耗尽牌库：初始布局完成",
+        "drew_iid": null,
+        "counts": {
+          "draw": 1,
+          "discard": 2,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 2,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": []
+      },
+      {
+        "index": 1,
+        "stage": "抽牌",
+        "detail": "抽牌 1/5：F03#0 → hand:P1",
+        "drew_iid": "F03#0",
+        "counts": {
+          "draw": 0,
+          "discard": 2,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 3,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": []
+      },
+      {
+        "index": 2,
+        "stage": "抽牌",
+        "detail": "抽牌 2/5：F07#1 → hand:P1；本步触发弃牌洗回",
+        "drew_iid": "F07#1",
+        "counts": {
+          "draw": 1,
+          "discard": 0,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 4,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": [
+          10
+        ]
+      },
+      {
+        "index": 3,
+        "stage": "抽牌",
+        "detail": "抽牌 3/5：F01#0 → hand:P1",
+        "drew_iid": "F01#0",
+        "counts": {
+          "draw": 0,
+          "discard": 0,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 5,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": []
+      },
+      {
+        "index": 4,
+        "stage": "停止",
+        "detail": "脚本在原子阶段停止：DeckExhaustedError: 牌库与弃牌堆均为空，无牌可抽；移出游戏区是独立区域，不会洗回",
+        "drew_iid": null,
+        "counts": {
+          "draw": 0,
+          "discard": 0,
+          "table": 1,
+          "exile": 1,
+          "hand:P1": 5,
+          "hand:P2": 1
+        },
+        "sum_zones": 8,
+        "total_instances": 8,
+        "invariant_ok": true,
+        "issues": [],
+        "reshuffle_seqs": []
+      }
+    ],
+    "legacy_live_draw_delta": {
+      "before_seq": 13,
+      "after_seq": 17,
+      "added": [
+        {
+          "seq": 14,
+          "round_no": 1,
+          "order_in_round": 1,
+          "phase": "洗牌",
+          "kind": "reshuffle",
+          "player": null,
+          "reveal": "第1轮·耗尽洗回：2 张已结算弃牌经有界随机源重洗",
+          "visibility": "secret",
+          "iid": null,
+          "face": null,
+          "name": null,
+          "badge": null,
+          "from_key": "discard",
+          "to_key": "draw",
+          "reason": "牌库耗尽：把已结算弃牌洗回牌库",
+          "detail": {
+            "mode": "phased",
+            "rng": "SeededRng",
+            "pool": [
+              "F07#1",
+              "F01#0"
+            ],
+            "picks": [
+              {
+                "i": 1,
+                "j": 0
+              }
+            ],
+            "result": [
+              "F01#0",
+              "F07#1"
+            ],
+            "included_unsettled": []
+          }
+        },
+        {
+          "seq": 15,
+          "round_no": 1,
+          "order_in_round": 2,
+          "phase": "洗牌",
+          "kind": "reshuffle-move",
+          "player": null,
+          "reveal": "第1轮·洗回流转：F01#0 弃牌堆 → 牌库",
+          "visibility": "secret",
+          "iid": "F01#0",
+          "face": 1,
+          "name": "打击",
+          "badge": "F01#0",
+          "from_key": "discard",
+          "to_key": "draw",
+          "reason": "弃牌洗回牌库（按实例核对）",
+          "detail": {
+            "settled_at_phase": "before-reshuffle",
+            "instance_verified": true
+          }
+        },
+        {
+          "seq": 16,
+          "round_no": 1,
+          "order_in_round": 3,
+          "phase": "洗牌",
+          "kind": "reshuffle-move",
+          "player": null,
+          "reveal": "第1轮·洗回流转：F07#1 弃牌堆 → 牌库",
+          "visibility": "secret",
+          "iid": "F07#1",
+          "face": 7,
+          "name": "掩护",
+          "badge": "F07#1",
+          "from_key": "discard",
+          "to_key": "draw",
+          "reason": "弃牌洗回牌库（按实例核对）",
+          "detail": {
+            "settled_at_phase": "before-reshuffle",
+            "instance_verified": true
+          }
+        },
+        {
+          "seq": 17,
+          "round_no": 1,
+          "order_in_round": 4,
+          "phase": "抽牌",
+          "kind": "move",
+          "player": "P1",
+          "reveal": "第1轮·抽牌：P1 取得该牌，牌面暂不公开",
+          "visibility": "private",
+          "iid": "F07#1",
+          "face": 7,
+          "name": "掩护",
+          "badge": "F07#1",
+          "from_key": "draw",
+          "to_key": "hand:P1",
+          "reason": "验收：在洗牌前一手局面抽牌触发洗回",
+          "detail": {
+            "settled": true,
+            "step_index": 1,
+            "step_total": 1
+          }
+        }
+      ]
+    },
+    "ambiguous": {
+      "unresolved": [
+        {
+          "iid": "F02#0",
+          "face": 2,
+          "name": "防御",
+          "print_index": 0,
+          "key": "hand:P1",
+          "player": "P1",
+          "position": 0,
+          "legacy_serial": 2,
+          "legacy_field": "snapshot.hands.P1[0]",
+          "resolution": "undetermined",
+          "fusion": "历史证据不足；保留旧档占区/持有人，实例号未定（临时扫描标识仅用于继续操作）",
+          "candidates": [
+            "F02#0",
+            "F02#1"
+          ],
+          "evidence": [
+            "历史事件缺少可位置追踪的发牌/移动载荷，无法把重复序号对到具体印刷实例",
+            "相关历史事件序号：[2, 3]（仅记录旧序号，不能区分重复印刷）"
+          ]
+        },
+        {
+          "iid": "F02#1",
+          "face": 2,
+          "name": "防御",
+          "print_index": 1,
+          "key": "hand:P2",
+          "player": "P2",
+          "position": 0,
+          "legacy_serial": 2,
+          "legacy_field": "snapshot.hands.P2[0]",
+          "resolution": "undetermined",
+          "fusion": "历史证据不足；保留旧档占区/持有人，实例号未定（临时扫描标识仅用于继续操作）",
+          "candidates": [
+            "F02#0",
+            "F02#1"
+          ],
+          "evidence": [
+            "历史事件缺少可位置追踪的发牌/移动载荷，无法把重复序号对到具体印刷实例",
+            "相关历史事件序号：[2, 3]（仅记录旧序号，不能区分重复印刷）"
+          ]
+        }
+      ],
+      "summary": {
+        "slots": 4,
+        "duplicate_faces": [
+          2
+        ],
+        "zone_misassignments_vs_history": 0,
+        "undetermined_slots": 2,
+        "holder_integrity": true,
+        "holder_integrity_note": "融合迁移逐槽保留旧档容器与私人持有人；未定实例只挂候选，不交换持有者。",
+        "tracked_events": 3,
+        "unplayable_events": [
+          2,
+          3
+        ]
+      }
+    }
+  }
+}

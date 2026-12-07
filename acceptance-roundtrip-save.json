@@ -1,0 +1,1580 @@
+{
+  "format": "actiondeck-save/v1",
+  "kind": "full",
+  "saved_at": "2026-12-07T17:24:03+00:00",
+  "scenario": "legacy-v0:弃牌触发洗牌的小牌堆·旧版工程（洗牌前一手快照）",
+  "seed": 7,
+  "invariant_ok": true,
+  "original_faces": [
+    3,
+    7,
+    7,
+    1,
+    5,
+    6,
+    2,
+    2,
+    9,
+    8
+  ],
+  "original_instances": [
+    {
+      "iid": "F03#0",
+      "face": 3,
+      "name": "侦查",
+      "print_index": 0
+    },
+    {
+      "iid": "F07#0",
+      "face": 7,
+      "name": "掩护",
+      "print_index": 0
+    },
+    {
+      "iid": "F07#1",
+      "face": 7,
+      "name": "掩护",
+      "print_index": 1
+    },
+    {
+      "iid": "F01#0",
+      "face": 1,
+      "name": "打击",
+      "print_index": 0
+    },
+    {
+      "iid": "F05#0",
+      "face": 5,
+      "name": "突袭",
+      "print_index": 0
+    },
+    {
+      "iid": "F06#0",
+      "face": 6,
+      "name": "休整",
+      "print_index": 0
+    },
+    {
+      "iid": "F02#0",
+      "face": 2,
+      "name": "防御",
+      "print_index": 0
+    },
+    {
+      "iid": "F02#1",
+      "face": 2,
+      "name": "防御",
+      "print_index": 1
+    },
+    {
+      "iid": "F09#0",
+      "face": 9,
+      "name": "爆破",
+      "print_index": 0
+    },
+    {
+      "iid": "F08#0",
+      "face": 8,
+      "name": "疾行",
+      "print_index": 0
+    }
+  ],
+  "containers": {
+    "draw": [
+      "F01#0"
+    ],
+    "discard": [
+      "F05#0"
+    ],
+    "table": [
+      "F07#0"
+    ],
+    "exile": [
+      "F09#0",
+      "F06#0"
+    ],
+    "hands": {
+      "P1": [
+        "F03#0",
+        "F02#1",
+        "F07#1"
+      ],
+      "P2": [
+        "F08#0",
+        "F02#0"
+      ]
+    }
+  },
+  "holders": [
+    {
+      "iid": "F01#0",
+      "face": 1,
+      "name": "打击",
+      "print_index": 0,
+      "zone": "draw",
+      "player": null,
+      "container": "draw"
+    },
+    {
+      "iid": "F05#0",
+      "face": 5,
+      "name": "突袭",
+      "print_index": 0,
+      "zone": "discard",
+      "player": null,
+      "container": "discard"
+    },
+    {
+      "iid": "F07#0",
+      "face": 7,
+      "name": "掩护",
+      "print_index": 0,
+      "zone": "table",
+      "player": null,
+      "container": "table"
+    },
+    {
+      "iid": "F09#0",
+      "face": 9,
+      "name": "爆破",
+      "print_index": 0,
+      "zone": "exile",
+      "player": null,
+      "container": "exile"
+    },
+    {
+      "iid": "F06#0",
+      "face": 6,
+      "name": "休整",
+      "print_index": 0,
+      "zone": "exile",
+      "player": null,
+      "container": "exile"
+    },
+    {
+      "iid": "F03#0",
+      "face": 3,
+      "name": "侦查",
+      "print_index": 0,
+      "zone": "hand",
+      "player": "P1",
+      "container": "hand:P1"
+    },
+    {
+      "iid": "F02#1",
+      "face": 2,
+      "name": "防御",
+      "print_index": 1,
+      "zone": "hand",
+      "player": "P1",
+      "container": "hand:P1"
+    },
+    {
+      "iid": "F07#1",
+      "face": 7,
+      "name": "掩护",
+      "print_index": 1,
+      "zone": "hand",
+      "player": "P1",
+      "container": "hand:P1"
+    },
+    {
+      "iid": "F08#0",
+      "face": 8,
+      "name": "疾行",
+      "print_index": 0,
+      "zone": "hand",
+      "player": "P2",
+      "container": "hand:P2"
+    },
+    {
+      "iid": "F02#0",
+      "face": 2,
+      "name": "防御",
+      "print_index": 0,
+      "zone": "hand",
+      "player": "P2",
+      "container": "hand:P2"
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "round_no": 1,
+      "order_in_round": 1,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": null,
+      "reveal": "旧档初始牌序：位于牌库，次序保密（v0 迁移）",
+      "visibility": "secret",
+      "iid": "F03#0",
+      "face": 3,
+      "name": "侦查",
+      "badge": "F03#0",
+      "from_key": null,
+      "to_key": "draw",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[0]",
+        "legacy_serial": 3,
+        "legacy_position": 0
+      }
+    },
+    {
+      "seq": 2,
+      "round_no": 1,
+      "order_in_round": 2,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": null,
+      "reveal": "旧档开局即在场：桌面公开（v0 迁移）",
+      "visibility": "public",
+      "iid": "F07#0",
+      "face": 7,
+      "name": "掩护",
+      "badge": "F07#0",
+      "from_key": null,
+      "to_key": "table",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[1]",
+        "legacy_serial": 7,
+        "legacy_position": 0
+      }
+    },
+    {
+      "seq": 3,
+      "round_no": 1,
+      "order_in_round": 3,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": null,
+      "reveal": "旧档开局即位于弃牌堆：牌面公开（v0 迁移）",
+      "visibility": "public",
+      "iid": "F07#1",
+      "face": 7,
+      "name": "掩护",
+      "badge": "F07#1",
+      "from_key": null,
+      "to_key": "discard",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[2]",
+        "legacy_serial": 7,
+        "legacy_position": 1
+      }
+    },
+    {
+      "seq": 4,
+      "round_no": 1,
+      "order_in_round": 4,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": null,
+      "reveal": "旧档开局即位于弃牌堆：牌面公开（v0 迁移）",
+      "visibility": "public",
+      "iid": "F01#0",
+      "face": 1,
+      "name": "打击",
+      "badge": "F01#0",
+      "from_key": null,
+      "to_key": "discard",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[3]",
+        "legacy_serial": 1,
+        "legacy_position": 0
+      }
+    },
+    {
+      "seq": 5,
+      "round_no": 1,
+      "order_in_round": 5,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": "P1",
+      "reveal": "旧档初始持有人 P1：进入手牌，牌面未公开（v0 迁移）",
+      "visibility": "private",
+      "iid": "F05#0",
+      "face": 5,
+      "name": "突袭",
+      "badge": "F05#0",
+      "from_key": null,
+      "to_key": "hand:P1",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[4]",
+        "legacy_serial": 5,
+        "legacy_position": 0
+      }
+    },
+    {
+      "seq": 6,
+      "round_no": 1,
+      "order_in_round": 6,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": "P1",
+      "reveal": "旧档初始持有人 P1：进入手牌，牌面未公开（v0 迁移）",
+      "visibility": "private",
+      "iid": "F06#0",
+      "face": 6,
+      "name": "休整",
+      "badge": "F06#0",
+      "from_key": null,
+      "to_key": "hand:P1",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[5]",
+        "legacy_serial": 6,
+        "legacy_position": 1
+      }
+    },
+    {
+      "seq": 7,
+      "round_no": 1,
+      "order_in_round": 7,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": null,
+      "reveal": "旧档初始牌序：位于牌库，次序保密（v0 迁移）",
+      "visibility": "secret",
+      "iid": "F02#0",
+      "face": 2,
+      "name": "防御",
+      "badge": "F02#0",
+      "from_key": null,
+      "to_key": "draw",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[6]",
+        "legacy_serial": 2,
+        "legacy_position": 1
+      }
+    },
+    {
+      "seq": 8,
+      "round_no": 1,
+      "order_in_round": 8,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": null,
+      "reveal": "旧档初始牌序：位于牌库，次序保密（v0 迁移）",
+      "visibility": "secret",
+      "iid": "F02#1",
+      "face": 2,
+      "name": "防御",
+      "badge": "F02#1",
+      "from_key": null,
+      "to_key": "draw",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[7]",
+        "legacy_serial": 2,
+        "legacy_position": 2
+      }
+    },
+    {
+      "seq": 9,
+      "round_no": 1,
+      "order_in_round": 9,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": null,
+      "reveal": "旧档开局即移出游戏区：独立容器（v0 迁移）",
+      "visibility": "public",
+      "iid": "F09#0",
+      "face": 9,
+      "name": "爆破",
+      "badge": "F09#0",
+      "from_key": null,
+      "to_key": "exile",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[8]",
+        "legacy_serial": 9,
+        "legacy_position": 0
+      }
+    },
+    {
+      "seq": 10,
+      "round_no": 1,
+      "order_in_round": 10,
+      "phase": "初始布置",
+      "kind": "setup",
+      "player": "P2",
+      "reveal": "旧档初始持有人 P2：进入手牌，牌面未公开（v0 迁移）",
+      "visibility": "private",
+      "iid": "F08#0",
+      "face": 8,
+      "name": "疾行",
+      "badge": "F08#0",
+      "from_key": null,
+      "to_key": "hand:P2",
+      "reason": "旧版 v0 工程迁移·初始布局（原字段 setup.placements）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_path": "history.setup.placements[9]",
+        "legacy_serial": 8,
+        "legacy_position": 0
+      }
+    },
+    {
+      "seq": 11,
+      "round_no": 1,
+      "order_in_round": 11,
+      "phase": "抽牌",
+      "kind": "move",
+      "player": "P1",
+      "reveal": "旧档记录：第1轮·抽牌：P1 取得 F03#0（迁移还原）",
+      "visibility": "private",
+      "iid": "F03#0",
+      "face": 3,
+      "name": "侦查",
+      "badge": "F03#0",
+      "from_key": "draw",
+      "to_key": "hand:P1",
+      "reason": "旧档历史抽牌事件 #2（v0 迁移）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_event_seq": 2,
+        "legacy_type": "draw",
+        "identity_status": "resolved",
+        "candidates": []
+      }
+    },
+    {
+      "seq": 12,
+      "round_no": 1,
+      "order_in_round": 12,
+      "phase": "抽牌",
+      "kind": "move",
+      "player": "P2",
+      "reveal": "旧档记录：第1轮·抽牌：P2 取得 F02#0（迁移还原）",
+      "visibility": "private",
+      "iid": "F02#0",
+      "face": 2,
+      "name": "防御",
+      "badge": "F02#0",
+      "from_key": "draw",
+      "to_key": "hand:P2",
+      "reason": "旧档历史抽牌事件 #3（v0 迁移）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_event_seq": 3,
+        "legacy_type": "draw",
+        "identity_status": "resolved",
+        "candidates": []
+      }
+    },
+    {
+      "seq": 13,
+      "round_no": 1,
+      "order_in_round": 13,
+      "phase": "抽牌",
+      "kind": "move",
+      "player": "P1",
+      "reveal": "旧档记录：第1轮·抽牌：P1 取得 F02#1（迁移还原）",
+      "visibility": "private",
+      "iid": "F02#1",
+      "face": 2,
+      "name": "防御",
+      "badge": "F02#1",
+      "from_key": "draw",
+      "to_key": "hand:P1",
+      "reason": "旧档历史抽牌事件 #4（v0 迁移）",
+      "detail": {
+        "migrated_from": "actiondeck-project/v0",
+        "converter": "actiondeck-migration/1",
+        "legacy_event_seq": 4,
+        "legacy_type": "draw",
+        "identity_status": "resolved",
+        "candidates": []
+      }
+    },
+    {
+      "seq": 14,
+      "round_no": 1,
+      "order_in_round": 1,
+      "phase": "洗牌",
+      "kind": "reshuffle",
+      "player": null,
+      "reveal": "第1轮·耗尽洗回：2 张已结算弃牌经有界随机源重洗",
+      "visibility": "secret",
+      "iid": null,
+      "face": null,
+      "name": null,
+      "badge": null,
+      "from_key": "discard",
+      "to_key": "draw",
+      "reason": "牌库耗尽：把已结算弃牌洗回牌库",
+      "detail": {
+        "mode": "phased",
+        "rng": "SeededRng",
+        "pool": [
+          "F07#1",
+          "F01#0"
+        ],
+        "picks": [
+          {
+            "i": 1,
+            "j": 0
+          }
+        ],
+        "result": [
+          "F01#0",
+          "F07#1"
+        ],
+        "included_unsettled": []
+      }
+    },
+    {
+      "seq": 15,
+      "round_no": 1,
+      "order_in_round": 2,
+      "phase": "洗牌",
+      "kind": "reshuffle-move",
+      "player": null,
+      "reveal": "第1轮·洗回流转：F01#0 弃牌堆 → 牌库",
+      "visibility": "secret",
+      "iid": "F01#0",
+      "face": 1,
+      "name": "打击",
+      "badge": "F01#0",
+      "from_key": "discard",
+      "to_key": "draw",
+      "reason": "弃牌洗回牌库（按实例核对）",
+      "detail": {
+        "settled_at_phase": "before-reshuffle",
+        "instance_verified": true
+      }
+    },
+    {
+      "seq": 16,
+      "round_no": 1,
+      "order_in_round": 3,
+      "phase": "洗牌",
+      "kind": "reshuffle-move",
+      "player": null,
+      "reveal": "第1轮·洗回流转：F07#1 弃牌堆 → 牌库",
+      "visibility": "secret",
+      "iid": "F07#1",
+      "face": 7,
+      "name": "掩护",
+      "badge": "F07#1",
+      "from_key": "discard",
+      "to_key": "draw",
+      "reason": "弃牌洗回牌库（按实例核对）",
+      "detail": {
+        "settled_at_phase": "before-reshuffle",
+        "instance_verified": true
+      }
+    },
+    {
+      "seq": 17,
+      "round_no": 1,
+      "order_in_round": 4,
+      "phase": "抽牌",
+      "kind": "move",
+      "player": "P1",
+      "reveal": "第1轮·抽牌：P1 取得该牌，牌面暂不公开",
+      "visibility": "private",
+      "iid": "F07#1",
+      "face": 7,
+      "name": "掩护",
+      "badge": "F07#1",
+      "from_key": "draw",
+      "to_key": "hand:P1",
+      "reason": "验收：在洗牌前一手局面抽牌触发洗回",
+      "detail": {
+        "settled": true,
+        "step_index": 1,
+        "step_total": 1
+      }
+    },
+    {
+      "seq": 18,
+      "round_no": 1,
+      "order_in_round": 5,
+      "phase": "弃置",
+      "kind": "move",
+      "player": "P1",
+      "reveal": "第1轮·弃置时点：P1 弃置 突袭，牌面随即公开",
+      "visibility": "public",
+      "iid": "F05#0",
+      "face": 5,
+      "name": "突袭",
+      "badge": "F05#0",
+      "from_key": "hand:P1",
+      "to_key": "discard",
+      "reason": "窗口直接将卡放入弃堆",
+      "detail": {
+        "settled": true,
+        "settlement": "phased-atomic"
+      }
+    },
+    {
+      "seq": 19,
+      "round_no": 1,
+      "order_in_round": 6,
+      "phase": "移出游戏",
+      "kind": "move",
+      "player": "P1",
+      "reveal": "第1轮·移出时点：P1 将 休整 移出游戏，公开且永不洗回",
+      "visibility": "public",
+      "iid": "F06#0",
+      "face": 6,
+      "name": "休整",
+      "badge": "F06#0",
+      "from_key": "hand:P1",
+      "to_key": "exile",
+      "reason": "窗口将卡移入游戏区",
+      "detail": {
+        "settled": true,
+        "independent_zone": true
+      }
+    }
+  ],
+  "migration": {
+    "converter": "actiondeck-migration/1",
+    "source_format": "actiondeck-project/v0",
+    "target_format": "actiondeck-save/v1",
+    "title": "弃牌触发洗牌的小牌堆·旧版工程（洗牌前一手快照）",
+    "source": {
+      "title": "弃牌触发洗牌的小牌堆·旧版工程（洗牌前一手快照）",
+      "format": "actiondeck-project/v0",
+      "seed": 7,
+      "slot_count": 10,
+      "event_count": 4,
+      "placement_count": 10,
+      "print_order": [
+        3,
+        7,
+        7,
+        1,
+        5,
+        6,
+        2,
+        2,
+        9,
+        8
+      ],
+      "orientation": {
+        "exile": "as-listed",
+        "table": "as-listed",
+        "discard": "top-first",
+        "hand:P1": "as-listed",
+        "hand:P2": "as-listed"
+      }
+    },
+    "field_map": [
+      {
+        "legacy_path": "format / app+version",
+        "target_path": "format",
+        "transform": "识别为 actiondeck-project/v0，转换声明为 actiondeck-save/v1",
+        "note": "版本识别由 actiondeck.versioning 完成"
+      },
+      {
+        "legacy_path": "print_order / print_sequence[]（旧牌面序号）",
+        "target_path": "original_faces[] + original_instances[].face/print_index/iid",
+        "transform": "第 k 次出现的同序号 -> F{face:02d}#{k}",
+        "note": "牌种=印刷序号对应的牌面；实例=同牌种第几张重复印刷"
+      },
+      {
+        "legacy_path": "face_catalog[].no/name",
+        "target_path": "cards.<iid>.face/name",
+        "transform": "序号 no 关联牌种名称，缺失时用内置 1..12 目录",
+        "note": "名称可追溯到旧目录字段"
+      },
+      {
+        "legacy_path": "snapshot.draw_pile[]（牌顶在前）",
+        "target_path": "containers.draw[]（导出仍牌顶在前）/ state.draw（内部末尾为牌顶，读取时反转）",
+        "transform": "数组反转后装入内部列表",
+        "note": "方向转换，避免牌顶颠倒"
+      },
+      {
+        "legacy_path": "snapshot.discard_pile[]（牌顶/最近在前）",
+        "target_path": "containers.discard[] / state.discard（反转）",
+        "transform": "数组反转后装入内部列表",
+        "note": "最近弃置对应内部列表末尾"
+      },
+      {
+        "legacy_path": "snapshot.table[]",
+        "target_path": "containers.table[] / state.table[]",
+        "transform": "顺序直传",
+        "note": "桌面公开区"
+      },
+      {
+        "legacy_path": "snapshot.exile[]",
+        "target_path": "containers.exile[] / state.exile[]",
+        "transform": "顺序直传",
+        "note": "移出游戏区独立，不参与洗回"
+      },
+      {
+        "legacy_path": "snapshot.hands.P1/P2（别名 p1/玩家1 等）",
+        "target_path": "containers.hands.P1/P2 / state.hands",
+        "transform": "玩家别名归一为 P1/P2，顺序直传",
+        "note": "私人持有者逐槽保留，不交换"
+      },
+      {
+        "legacy_path": "history[] / events[]（旧事件类型与字段）",
+        "target_path": "ledger[]（FlowEntry）",
+        "transform": "旧 draw/discard/reshuffle/setup 映射为现行 phase/kind，detail.migrated_from 保留原事件序号",
+        "note": "流转清单可追到原事件字段"
+      },
+      {
+        "legacy_path": "history[setup].placements[]（no/to/position）",
+        "target_path": "original_instances[].iid 与 setup 台账条目 detail.legacy_path",
+        "transform": "与印刷序列逐条对齐播种实例令牌",
+        "note": "重印牌区分实例的首要占区证据"
+      },
+      {
+        "legacy_path": "seed / rng_seed",
+        "target_path": "save.seed / 会话 SeededRng",
+        "transform": "整数直传；缺省由会话给确定种子",
+        "note": "迁移后的后续洗牌仍可复现"
+      }
+    ],
+    "provenance": [
+      {
+        "iid": "F01#0",
+        "face": 1,
+        "name": "打击",
+        "print_index": 0,
+        "key": "discard",
+        "player": null,
+        "position": 0,
+        "legacy_serial": 1,
+        "legacy_field": "snapshot.discard_pile[0]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 1 → history.setup.placements[3]",
+          "历史回放终态与占区槽位 discard[0] 一致"
+        ]
+      },
+      {
+        "iid": "F07#1",
+        "face": 7,
+        "name": "掩护",
+        "print_index": 1,
+        "key": "discard",
+        "player": null,
+        "position": 1,
+        "legacy_serial": 7,
+        "legacy_field": "snapshot.discard_pile[1]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 7 → history.setup.placements[2]",
+          "历史回放终态与占区槽位 discard[1] 一致"
+        ]
+      },
+      {
+        "iid": "F07#0",
+        "face": 7,
+        "name": "掩护",
+        "print_index": 0,
+        "key": "table",
+        "player": null,
+        "position": 0,
+        "legacy_serial": 7,
+        "legacy_field": "snapshot.table[0]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 7 → history.setup.placements[1]",
+          "历史回放终态与占区槽位 table[0] 一致"
+        ]
+      },
+      {
+        "iid": "F09#0",
+        "face": 9,
+        "name": "爆破",
+        "print_index": 0,
+        "key": "exile",
+        "player": null,
+        "position": 0,
+        "legacy_serial": 9,
+        "legacy_field": "snapshot.exile[0]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 9 → history.setup.placements[8]",
+          "历史回放终态与占区槽位 exile[0] 一致"
+        ]
+      },
+      {
+        "iid": "F05#0",
+        "face": 5,
+        "name": "突袭",
+        "print_index": 0,
+        "key": "hand:P1",
+        "player": "P1",
+        "position": 0,
+        "legacy_serial": 5,
+        "legacy_field": "snapshot.hands.P1[0]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 5 → history.setup.placements[4]",
+          "历史回放终态与占区槽位 hand:P1[0] 一致"
+        ]
+      },
+      {
+        "iid": "F06#0",
+        "face": 6,
+        "name": "休整",
+        "print_index": 0,
+        "key": "hand:P1",
+        "player": "P1",
+        "position": 1,
+        "legacy_serial": 6,
+        "legacy_field": "snapshot.hands.P1[1]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 6 → history.setup.placements[5]",
+          "历史回放终态与占区槽位 hand:P1[1] 一致"
+        ]
+      },
+      {
+        "iid": "F03#0",
+        "face": 3,
+        "name": "侦查",
+        "print_index": 0,
+        "key": "hand:P1",
+        "player": "P1",
+        "position": 2,
+        "legacy_serial": 3,
+        "legacy_field": "snapshot.hands.P1[2]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 3 → history.setup.placements[0]",
+          "history[2] 抽牌事件：P1 从 draw[0] 取得",
+          "历史回放终态与占区槽位 hand:P1[2] 一致"
+        ]
+      },
+      {
+        "iid": "F02#1",
+        "face": 2,
+        "name": "防御",
+        "print_index": 1,
+        "key": "hand:P1",
+        "player": "P1",
+        "position": 3,
+        "legacy_serial": 2,
+        "legacy_field": "snapshot.hands.P1[3]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 2 → history.setup.placements[7]",
+          "history[4] 抽牌事件：P1 从 draw[0] 取得",
+          "历史回放终态与占区槽位 hand:P1[3] 一致"
+        ]
+      },
+      {
+        "iid": "F08#0",
+        "face": 8,
+        "name": "疾行",
+        "print_index": 0,
+        "key": "hand:P2",
+        "player": "P2",
+        "position": 0,
+        "legacy_serial": 8,
+        "legacy_field": "snapshot.hands.P2[0]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 8 → history.setup.placements[9]",
+          "历史回放终态与占区槽位 hand:P2[0] 一致"
+        ]
+      },
+      {
+        "iid": "F02#0",
+        "face": 2,
+        "name": "防御",
+        "print_index": 0,
+        "key": "hand:P2",
+        "player": "P2",
+        "position": 1,
+        "legacy_serial": 2,
+        "legacy_field": "snapshot.hands.P2[1]",
+        "resolution": "resolved",
+        "fusion": "历史回放唯一追踪 + 占区锚定一致",
+        "candidates": [],
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 2 → history.setup.placements[6]",
+          "history[3] 抽牌事件：P2 从 draw[0] 取得",
+          "历史回放终态与占区槽位 hand:P2[1] 一致"
+        ]
+      }
+    ],
+    "attribution": {
+      "strategies": {
+        "zone": {
+          "label": "先按手牌/占区识别实例",
+          "rows": [
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 0,
+              "serial": 5,
+              "iid": "F05#0",
+              "print_index": 0,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 1,
+              "serial": 6,
+              "iid": "F06#0",
+              "print_index": 0,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 2,
+              "serial": 3,
+              "iid": "F03#0",
+              "print_index": 0,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 3,
+              "serial": 2,
+              "iid": "F02#0",
+              "print_index": 0,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "hand:P2",
+              "player": "P2",
+              "position": 0,
+              "serial": 8,
+              "iid": "F08#0",
+              "print_index": 0,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "hand:P2",
+              "player": "P2",
+              "position": 1,
+              "serial": 2,
+              "iid": "F02#1",
+              "print_index": 1,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "discard",
+              "player": null,
+              "position": 0,
+              "serial": 1,
+              "iid": "F01#0",
+              "print_index": 0,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "discard",
+              "player": null,
+              "position": 1,
+              "serial": 7,
+              "iid": "F07#0",
+              "print_index": 0,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "table",
+              "player": null,
+              "position": 0,
+              "serial": 7,
+              "iid": "F07#1",
+              "print_index": 1,
+              "status": "inferred-zone",
+              "candidates": []
+            },
+            {
+              "key": "exile",
+              "player": null,
+              "position": 0,
+              "serial": 9,
+              "iid": "F09#0",
+              "print_index": 0,
+              "status": "inferred-zone",
+              "candidates": []
+            }
+          ],
+          "resolved": 10,
+          "undetermined": 0
+        },
+        "history": {
+          "label": "借历史抽牌事件恢复归属",
+          "rows": [
+            {
+              "key": "discard",
+              "player": null,
+              "position": 0,
+              "serial": 1,
+              "iid": "F01#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "discard",
+              "player": null,
+              "position": 1,
+              "serial": 7,
+              "iid": "F07#1",
+              "print_index": 1,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "table",
+              "player": null,
+              "position": 0,
+              "serial": 7,
+              "iid": "F07#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "exile",
+              "player": null,
+              "position": 0,
+              "serial": 9,
+              "iid": "F09#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 0,
+              "serial": 5,
+              "iid": "F05#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 1,
+              "serial": 6,
+              "iid": "F06#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 2,
+              "serial": 3,
+              "iid": "F03#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 3,
+              "serial": 2,
+              "iid": "F02#1",
+              "print_index": 1,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P2",
+              "player": "P2",
+              "position": 0,
+              "serial": 8,
+              "iid": "F08#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P2",
+              "player": "P2",
+              "position": 1,
+              "serial": 2,
+              "iid": "F02#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            }
+          ],
+          "resolved": 10,
+          "undetermined": 0
+        },
+        "evidence": {
+          "label": "占区 + 抽牌历史融合（生产迁移）",
+          "rows": [
+            {
+              "key": "discard",
+              "player": null,
+              "position": 0,
+              "serial": 1,
+              "iid": "F01#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "discard",
+              "player": null,
+              "position": 1,
+              "serial": 7,
+              "iid": "F07#1",
+              "print_index": 1,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "table",
+              "player": null,
+              "position": 0,
+              "serial": 7,
+              "iid": "F07#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "exile",
+              "player": null,
+              "position": 0,
+              "serial": 9,
+              "iid": "F09#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 0,
+              "serial": 5,
+              "iid": "F05#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 1,
+              "serial": 6,
+              "iid": "F06#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 2,
+              "serial": 3,
+              "iid": "F03#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 3,
+              "serial": 2,
+              "iid": "F02#1",
+              "print_index": 1,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P2",
+              "player": "P2",
+              "position": 0,
+              "serial": 8,
+              "iid": "F08#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            },
+            {
+              "key": "hand:P2",
+              "player": "P2",
+              "position": 1,
+              "serial": 2,
+              "iid": "F02#0",
+              "print_index": 0,
+              "status": "resolved",
+              "candidates": []
+            }
+          ],
+          "resolved": 10,
+          "undetermined": 0
+        }
+      },
+      "pair_diffs": [
+        {
+          "face": 2,
+          "name": "防御",
+          "copies": 2,
+          "slots": [
+            {
+              "key": "hand:P1",
+              "player": "P1",
+              "position": 3,
+              "raw_path": "snapshot.hands.P1[3]",
+              "zone_iid": "F02#0",
+              "zone_status": "inferred-zone",
+              "history_iid": "F02#1",
+              "history_status": "resolved",
+              "evidence_iid": "F02#1",
+              "evidence_status": "resolved",
+              "zone_history_agree": false
+            },
+            {
+              "key": "hand:P2",
+              "player": "P2",
+              "position": 1,
+              "raw_path": "snapshot.hands.P2[1]",
+              "zone_iid": "F02#1",
+              "zone_status": "inferred-zone",
+              "history_iid": "F02#0",
+              "history_status": "resolved",
+              "evidence_iid": "F02#0",
+              "evidence_status": "resolved",
+              "zone_history_agree": false
+            }
+          ],
+          "zone_history_diverges": true
+        },
+        {
+          "face": 7,
+          "name": "掩护",
+          "copies": 2,
+          "slots": [
+            {
+              "key": "discard",
+              "player": null,
+              "position": 1,
+              "raw_path": "snapshot.discard_pile[1]",
+              "zone_iid": "F07#0",
+              "zone_status": "inferred-zone",
+              "history_iid": "F07#1",
+              "history_status": "resolved",
+              "evidence_iid": "F07#1",
+              "evidence_status": "resolved",
+              "zone_history_agree": false
+            },
+            {
+              "key": "table",
+              "player": null,
+              "position": 0,
+              "raw_path": "snapshot.table[0]",
+              "zone_iid": "F07#1",
+              "zone_status": "inferred-zone",
+              "history_iid": "F07#0",
+              "history_status": "resolved",
+              "evidence_iid": "F07#0",
+              "evidence_status": "resolved",
+              "zone_history_agree": false
+            }
+          ],
+          "zone_history_diverges": true
+        }
+      ],
+      "swap_risks": [
+        {
+          "face": 2,
+          "key": "hand:P1",
+          "player": "P1",
+          "serial": 2,
+          "zone_iid": "F02#0",
+          "history_iid": "F02#1",
+          "detail": "朴素占区口径把 P1 持有槽位标为 F02#0，而抽牌历史回放指向 F02#1；若直接采用 zone 口径会在两名私人持有者之间交换稳定实例标识。"
+        },
+        {
+          "face": 2,
+          "key": "hand:P2",
+          "player": "P2",
+          "serial": 2,
+          "zone_iid": "F02#1",
+          "history_iid": "F02#0",
+          "detail": "朴素占区口径把 P2 持有槽位标为 F02#1，而抽牌历史回放指向 F02#0；若直接采用 zone 口径会在两名私人持有者之间交换稳定实例标识。"
+        }
+      ],
+      "summary": {
+        "slots": 10,
+        "duplicate_faces": [
+          7,
+          2
+        ],
+        "zone_misassignments_vs_history": 4,
+        "undetermined_slots": 0,
+        "holder_integrity": true,
+        "holder_integrity_note": "融合迁移逐槽保留旧档容器与私人持有人；未定实例只挂候选，不交换持有者。",
+        "tracked_events": 4,
+        "unplayable_events": []
+      }
+    },
+    "source_audit": [
+      {
+        "iid": "F01#0",
+        "serial": 1,
+        "name": "打击",
+        "current_key": "discard",
+        "container_label": "弃牌堆",
+        "player": null,
+        "status": "resolved",
+        "source_kind": "开局占区",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 1 → history.setup.placements[3]"
+        ],
+        "draw_source": null,
+        "discard_source": "开局即在弃牌堆（setup 占区）",
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 1 → history.setup.placements[3]",
+          "历史回放终态与占区槽位 discard[0] 一致"
+        ]
+      },
+      {
+        "iid": "F07#1",
+        "serial": 7,
+        "name": "掩护",
+        "current_key": "discard",
+        "container_label": "弃牌堆",
+        "player": null,
+        "status": "resolved",
+        "source_kind": "开局占区",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 7 → history.setup.placements[2]"
+        ],
+        "draw_source": null,
+        "discard_source": "开局即在弃牌堆（setup 占区）",
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 7 → history.setup.placements[2]",
+          "历史回放终态与占区槽位 discard[1] 一致"
+        ]
+      },
+      {
+        "iid": "F07#0",
+        "serial": 7,
+        "name": "掩护",
+        "current_key": "table",
+        "container_label": "桌面",
+        "player": null,
+        "status": "resolved",
+        "source_kind": "桌面占区",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 7 → history.setup.placements[1]"
+        ],
+        "draw_source": null,
+        "discard_source": null,
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 7 → history.setup.placements[1]",
+          "历史回放终态与占区槽位 table[0] 一致"
+        ]
+      },
+      {
+        "iid": "F09#0",
+        "serial": 9,
+        "name": "爆破",
+        "current_key": "exile",
+        "container_label": "移出游戏区",
+        "player": null,
+        "status": "resolved",
+        "source_kind": "独立区域占区",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 9 → history.setup.placements[8]"
+        ],
+        "draw_source": null,
+        "discard_source": null,
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 9 → history.setup.placements[8]",
+          "历史回放终态与占区槽位 exile[0] 一致"
+        ]
+      },
+      {
+        "iid": "F05#0",
+        "serial": 5,
+        "name": "突袭",
+        "current_key": "hand:P1",
+        "container_label": "手牌·P1",
+        "player": "P1",
+        "status": "resolved",
+        "source_kind": "开局持有",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 5 → history.setup.placements[4]"
+        ],
+        "draw_source": null,
+        "discard_source": null,
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 5 → history.setup.placements[4]",
+          "历史回放终态与占区槽位 hand:P1[0] 一致"
+        ]
+      },
+      {
+        "iid": "F06#0",
+        "serial": 6,
+        "name": "休整",
+        "current_key": "hand:P1",
+        "container_label": "手牌·P1",
+        "player": "P1",
+        "status": "resolved",
+        "source_kind": "开局持有",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 6 → history.setup.placements[5]"
+        ],
+        "draw_source": null,
+        "discard_source": null,
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 6 → history.setup.placements[5]",
+          "历史回放终态与占区槽位 hand:P1[1] 一致"
+        ]
+      },
+      {
+        "iid": "F03#0",
+        "serial": 3,
+        "name": "侦查",
+        "current_key": "hand:P1",
+        "container_label": "手牌·P1",
+        "player": "P1",
+        "status": "resolved",
+        "source_kind": "历史摸牌来源",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 3 → history.setup.placements[0]",
+          "history[2] 抽牌事件：P1 从 draw[0] 取得"
+        ],
+        "draw_source": "P1 于历史事件 #2 从 draw 摸得（位置 0）",
+        "discard_source": null,
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 3 → history.setup.placements[0]",
+          "history[2] 抽牌事件：P1 从 draw[0] 取得",
+          "历史回放终态与占区槽位 hand:P1[2] 一致"
+        ]
+      },
+      {
+        "iid": "F02#1",
+        "serial": 2,
+        "name": "防御",
+        "current_key": "hand:P1",
+        "container_label": "手牌·P1",
+        "player": "P1",
+        "status": "resolved",
+        "source_kind": "历史摸牌来源",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 2 → history.setup.placements[7]",
+          "history[4] 抽牌事件：P1 从 draw[0] 取得"
+        ],
+        "draw_source": "P1 于历史事件 #4 从 draw 摸得（位置 0）",
+        "discard_source": null,
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 2 → history.setup.placements[7]",
+          "history[4] 抽牌事件：P1 从 draw[0] 取得",
+          "历史回放终态与占区槽位 hand:P1[3] 一致"
+        ]
+      },
+      {
+        "iid": "F08#0",
+        "serial": 8,
+        "name": "疾行",
+        "current_key": "hand:P2",
+        "container_label": "手牌·P2",
+        "player": "P2",
+        "status": "resolved",
+        "source_kind": "开局持有",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 8 → history.setup.placements[9]"
+        ],
+        "draw_source": null,
+        "discard_source": null,
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 8 → history.setup.placements[9]",
+          "历史回放终态与占区槽位 hand:P2[0] 一致"
+        ]
+      },
+      {
+        "iid": "F02#0",
+        "serial": 2,
+        "name": "防御",
+        "current_key": "hand:P2",
+        "container_label": "手牌·P2",
+        "player": "P2",
+        "status": "resolved",
+        "source_kind": "历史摸牌来源",
+        "source_chain": [
+          "setup.placements 第 1 条：旧序号 2 → history.setup.placements[6]",
+          "history[3] 抽牌事件：P2 从 draw[0] 取得"
+        ],
+        "draw_source": "P2 于历史事件 #3 从 draw 摸得（位置 0）",
+        "discard_source": null,
+        "evidence": [
+          "setup.placements 第 1 条：旧序号 2 → history.setup.placements[6]",
+          "history[3] 抽牌事件：P2 从 draw[0] 取得",
+          "历史回放终态与占区槽位 hand:P2[1] 一致"
+        ]
+      }
+    ],
+    "unresolved": [],
+    "notices": [
+      "旧版行动牌堆工程：牌以旧牌面序号表示，需要迁移为牌种+实例双标识。",
+      "已识别旧版格式 actiondeck-project/v0，并经 actiondeck-migration/1 转换为 actiondeck-save/v1 双标识工程：10 个牌槽、10 张物理牌。",
+      "重印牌牌种：F07×2、F02×2；融合口径依据占区 + 抽牌历史区分实例。",
+      "朴素占区口径与历史回放有 4 个槽位的实例标识不一致（见归属对照）；生产迁移采纳历史证据，避免私人持有者标识被交换。",
+      "全部重印牌实例均由占区与抽牌历史唯一恢复，原持有者/容器保持不变。"
+    ],
+    "requested_strategy": "evidence"
+  }
+}

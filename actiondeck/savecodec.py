@@ -16,9 +16,10 @@ from typing import Any, Optional
 
 from .ledger import Ledger
 from .model import Card, GameState, instantiate_faces
+from .versioning import CURRENT_FORMAT, detect_format
 
 
-SAVE_FORMAT = "actiondeck-save/v1"
+SAVE_FORMAT = CURRENT_FORMAT
 
 
 class SaveFormatError(ValueError):
@@ -29,10 +30,11 @@ class SaveFormatError(ValueError):
 class LoadResult:
     state: GameState
     ledger: Optional[Ledger]
-    kind: str                 # "face-seq" | "full"
+    kind: str                 # "face-seq" | "full" | "legacy-v0"
     notices: list[str]
     seed: Optional[int] = None
     raw: dict[str, Any] = None
+    migration: Optional[dict[str, Any]] = None
 
 
 def _face_item(item: Any) -> int:
@@ -91,8 +93,13 @@ def export_full_save(
     scenario: Optional[str] = None,
     seed: Optional[int] = None,
     ledger: Optional[Ledger] = None,
+    migration: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
-    """导出完整核验存档：原始牌序（含重复印刷）+ 持有人/容器清单 + 台账。"""
+    """导出完整核验存档：原始牌序（含重复印刷）+ 持有人/容器清单 + 台账。
+
+    若局面由旧版 v0 工程迁移而来，``migration`` 报告（原字段对应、归属
+    对照、未定项）会一并写入存档，使重新载入后新增的迁移处理仍指回原始输入。
+    """
     ordered_iids = state.original_iids or list(state.cards.keys())
     original_instances = []
     original_faces: list[int] = []
@@ -138,6 +145,7 @@ def export_full_save(
         },
         "holders": holders,
         "ledger": ledger.to_list() if ledger is not None else [],
+        "migration": migration if migration is not None else getattr(state, "migration", None),
     }
 
 
@@ -186,21 +194,42 @@ def import_full_save(data: dict[str, Any]) -> tuple[GameState, Optional[Ledger]]
     if issues:
         raise SaveFormatError("完整存档恢复后不变量失败：" + "; ".join(issues))
 
+    state.migration = data.get("migration") if isinstance(data.get("migration"), dict) else None
     ledger = Ledger.from_dicts(data["ledger"]) if isinstance(data.get("ledger"), list) else None
     return state, ledger
 
 
 def load_any_save(data: Any) -> LoadResult:
-    """自动识别纯牌面序号存档或完整核验存档。"""
-    if isinstance(data, dict) and data.get("format") == SAVE_FORMAT and "containers" in data:
+    """自动识别完整核验存档、旧版 v0 工程或纯牌面序号存档。"""
+    info = detect_format(data)
+
+    if info.family == "full-v1" and isinstance(data, dict) and "containers" in data:
         state, ledger = import_full_save(data)
         return LoadResult(
             state=state,
             ledger=ledger,
             kind="full",
-            notices=["已恢复完整核验存档：原始牌序、持有人清单与流转清单均已载入。"],
+            notices=["已恢复完整核验存档：原始牌序、持有人清单与流转清单均已载入。"]
+                     + (["存档内含 v0→v1 迁移溯源，迁移对应关系仍指向原始输入。"]
+                        if state.migration else []),
             seed=data.get("seed") if isinstance(data.get("seed"), int) else None,
             raw=data,
+            migration=state.migration,
+        )
+
+    if info.family == "legacy-v0" and isinstance(data, dict):
+        # 延迟导入：migration 依赖 model/ledger/versioning，不依赖本模块。
+        from .migration import migrate_legacy
+
+        migrated = migrate_legacy(data)
+        return LoadResult(
+            state=migrated.state,
+            ledger=migrated.ledger,
+            kind="legacy-v0",
+            notices=migrated.notices,
+            seed=migrated.seed,
+            raw=data,
+            migration=migrated.report,
         )
 
     faces = parse_face_sequence(data)
